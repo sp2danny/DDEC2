@@ -1,7 +1,8 @@
 
 #pragma once
 
-import std;
+#include <chrono>
+
 
 using hrc = std::chrono::high_resolution_clock;
 

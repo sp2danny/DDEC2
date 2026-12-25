@@ -5,13 +5,13 @@
 #include <iostream>
 #include <filesystem>
 #include <algorithm>
-#include <ranges>
+// #include <ranges>
 #include <initializer_list>
 #include <utility>
 #include <cstddef>
 
-#include <fcntl.h>
-#include <io.h>
+//#include <fcntl.h>
+//#include <io.h>
 #include <stdio.h>
 
 using ssize_t = long;
@@ -151,10 +151,10 @@ int main(int argc, char** argv)
 	}
 
 	std::cin.setf(std::ios_base::binary);
-	_setmode(_fileno(stdin), _O_BINARY);
+	//_setmode(_fileno(stdin), _O_BINARY);
 
 	std::cout.setf(std::ios_base::binary);
-	_setmode(_fileno(stdout), _O_BINARY);
+	//_setmode(_fileno(stdout), _O_BINARY);
 
 
 	std::string oper, mask, dir, source, size;
@@ -197,10 +197,11 @@ int main(int argc, char** argv)
 		auto is_empty = [](const std::string& str) { return str.empty(); };
 		std::vector<std::reference_wrapper<const std::string>> all = {oper, source, size, mask, dir};
 		if (streamed) { all.pop_back(); all.pop_back(); }
-		if (std::ranges::any_of(all, is_empty)) {
-			std::cerr << "error" << std::endl;
-			return 1;
-		}
+		for (auto&& a : all)
+			if (is_empty(a)) {
+				std::cerr << "error" << std::endl;
+				return 1;
+			}
 	}
 
 	long long sz = 0, mul = 1;

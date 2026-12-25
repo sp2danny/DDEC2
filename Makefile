@@ -2,7 +2,7 @@
 
 All:
 	@echo "----------Building project:[ fd - Release ]----------"
-	@"$(MAKE)" -f  "fd.mk"
+	@"$(MAKE)" -f  "de.mk"
 clean:
 	@echo "----------Cleaning project:[ fd - Release ]----------"
-	@"$(MAKE)" -f  "fd.mk" clean
+	@"$(MAKE)" -f  "de.mk" clean

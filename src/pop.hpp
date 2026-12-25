@@ -1,14 +1,17 @@
 
-export module pop;
+// export module pop;
 
 #ifdef __cpp_contracts
   #define Assert(x) contract_assert(c)
 #else
-  import <cassert>;
+  #include <cassert>
   #define Assert(x) assert(x)
 #endif
 
-import std;
+// import std;
+
+#include <type_traits>
+#include <compare>
 
 template<typename TT, typename T>
 concept PointerAssignable = requires(TT * ttp, T * tp) {
@@ -28,11 +31,11 @@ PointerAssignable<TT, T> && (
 	std::is_same_v<const T, const TT> || std::is_base_of_v<T, TT>
 	);
 
-export struct to_own {};
-export struct to_borrow {};
-export struct to_create {};
+/*export*/ struct to_own {};
+/*export*/ struct to_borrow {};
+/*export*/ struct to_create {};
 
-export
+//export
 template<typename T>
 class pop // Potentially Owning Pointer
 {
@@ -223,20 +226,20 @@ public:
 
 	auto operator<=>(const pop& other) const noexcept(UnderlyingNoexceptCompare)
 		requires requires(const T& a, const T& b) {
-			{ std::compare_strong_order_fallback(a, b) };
-	}
+			{ a <=> b };
+		}
 	{
 		bool h1 = have();
 		bool h2 = other.have();
 		if (h1 && h2)
-			return std::compare_strong_order_fallback(**this, *other);
+			return **this <=> *other;
 		else
 			return h1 <=> h2;
 	}
 	bool operator==(const pop& other) const noexcept(UnderlyingNoexceptCompare)
 		requires requires(const T& a, const T& b) {
-			{ std::compare_strong_order_fallback(a, b) };
-	}
+			{ a <=> b };
+		}
 	{
 		return std::is_eq(*this <=> other);
 	}

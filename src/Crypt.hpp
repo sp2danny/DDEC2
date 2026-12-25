@@ -1,8 +1,6 @@
 
 #pragma once
 
-import std;
-
 #include "core.hpp"
 #include "bitstream.hpp"
 #include "mersenne-twister.hpp"

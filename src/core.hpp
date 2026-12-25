@@ -1,7 +1,12 @@
 
 #pragma once
 
-import std;
+#include <string>
+#include <filesystem>
+#include <vector>
+#include <string_view>
+#include <array>
+#include <iostream>
 
 using namespace std::literals;
 

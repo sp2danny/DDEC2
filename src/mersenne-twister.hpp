@@ -1,7 +1,8 @@
 
 #pragma once
 
-import std;
+#include <cstddef>
+#include <cstdint>
 
 class MT
 {

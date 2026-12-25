@@ -1,17 +1,16 @@
 
-import std;
+#include <optional>
+#include <fstream>
 
-import pop;
 
-import util;
+#include "core.hpp"
+
+#include "pop.hpp"
 
 using namespace std::literals;
 
 #include "Crypt.hpp"
-
-#include <fcntl.h>
-#include <io.h>
-#include <stdio.h>
+#include "util.hpp"
 
 class Result
 {
@@ -133,18 +132,18 @@ long long encrypt(
 	pop<std::ostream> ofs;
 
 	if (str == "-"s) {
-		//std::cin.setf(std::ios_base::binary);
-		_setmode(_fileno(stdin), _O_BINARY);
+		std::cin.setf(std::ios_base::binary);
+		//_setmode(_fileno(stdin), _O_BINARY);
 		ifs.borrow(std::cin);
 		report = false;
 	} else {
-		ifs.create<std::ifstream>(source + "/" + str, std::fstream::binary);
+		ifs.create<std::ifstream>(source + "/" + str, std::ifstream::binary);
 		rem = std::filesystem::file_size(source + "/" + str);
 	}
 
 	if (target == "-"s) {
-		//std::cout.setf(std::ios_base::binary);
-		_setmode(_fileno(stdout), _O_BINARY);
+		std::cout.setf(std::ios_base::binary);
+		//_setmode(_fileno(stdout), _O_BINARY);
 		ofs.borrow(std::cout);
 		report = false;
 	} else {
@@ -251,8 +250,7 @@ long long decrypt(
 	pop<std::size_t> pi{ to_borrow{}, &rem };
 
 	if (str == "-"s) {
-		//std::cin.setf(std::ios_base::binary);
-		_setmode(_fileno(stdin), _O_BINARY);
+		set_stdin_binary();
 		ifs.borrow(std::cin);
 		report = false;
 	} else {
@@ -262,8 +260,7 @@ long long decrypt(
 	}
 
 	if (target == "-"s) {
-		//std::cout.setf(std::ios_base::binary);
-		_setmode(_fileno(stdout), _O_BINARY);
+		set_stdout_binary();
 		ofs.borrow(std::cout);
 		report = false;
 	} else {
@@ -303,7 +300,7 @@ Result Main(const std::vector<std::string>& args)
 	int i, n = std::ssize(args);
 	for (i = 0; i < n; ++i) {
 		if (args[i] == "--version"s) {
-			std::println("ver 1.0.02");
+			std::cout << "ver 1.0.02\n";
 		}
 		else if (args[i] == "--stats"s) {
 			stats = true;
@@ -386,14 +383,14 @@ Result Main(const std::vector<std::string>& args)
 		typedef std::chrono::duration<float> fsec;
 		fsec fs = tp2 - tp1;
 
-		std::println(out, "Passes: {}", pc);
-		std::println(out, "Tokens: {}", tok);
-		std::println(out, "Size: {}", acc_sz);
-		std::println(out, "Time {} ", fs);
+		out << "Passes: " << pc << std::endl;
+		out << "Tokens: " << tok << std::endl;
+		out << "Size: " << acc_sz << std::endl;
+		out << "Time " << fs.count() << "s" << std::endl;
 
 		float sz = acc_sz / 1024.0f;
 
-		std::println(out, "Speed: {} kb/s", sz/fs.count());
+		out << "Speed: " << sz/fs.count() << " kb/s \n";
 
 	}
 
