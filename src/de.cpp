@@ -152,7 +152,7 @@ long long encrypt(
 		else
 			nfn = target + "/" + str + ".encrypt";
 		if (!ext.empty())
-			nfn = replace_ext(nfn, ext);
+			nfn = replace_ext(target + "/" + str, ext);
 		ofs.create<std::ofstream>(nfn, std::fstream::binary);
 	}
 
@@ -272,7 +272,7 @@ long long decrypt(
 			else
 				nfn = target + "/" + str + ".decrypt";
 		if (!ext.empty())
-			nfn = replace_ext(nfn, ext);
+			nfn = replace_ext(target + "/" + str, ext);
 		ofs.create<std::ofstream>(nfn, std::fstream::binary);
 	}
 
